@@ -4,7 +4,7 @@
 [![rank](https://make.fun/badge/u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532/Alter2728/u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532/rank.svg)](https://make.fun/bounty/u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532)
 [![reward](https://make.fun/badge/u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532/Alter2728/u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532/reward.svg)](https://make.fun/bounty/u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532?utm_source=github&utm_medium=readme&utm_campaign=u-jackxyz72-pump-fun-sharpe-sprint-cleanest-03e4f532)
 
-Steady Sharpe — a paper-trading bot for the 6-hour pump.fun replay, ranked by hourly Sharpe ratio. It prefers many small, equal-sized round trips over a few big bets: a curve must be mature and liquid, with broad accelerating buy pressure from several wallets, a moderate recent rise, and a price still near its short-term high. Every position carries a take-profit, a stop-loss, a trailing exit, a fade exit and a time exit. Total exposure is capped at a small share of the paper capital, a marked-equity drawdown halves new stakes and a deeper one pauses entries, and tiny probe round trips keep the run on pace for 20 distinct mints. Deterministic: decisions use only the hello constants and the replay stream.
+Calm scalper — a paper-trading bot for the 6-hour pump.fun replay, ranked by hourly Sharpe ratio. Rather than chasing one big move, it takes many small, short, equal-sized trades: a coin is bought only when its recent trade flow is clearly buy-heavy and its price is rising, and every position exits quickly on a take-profit (+15%), a stop-loss (-7%), a trailing give-back, or a time stop of about 12 minutes. The fixed 0.05 SOL stake across at most five open positions keeps drawdown shallow, and rotation across mints (with looser late-window entries if breadth lags) aims for round trips on at least 20 distinct coins. Deterministic: decisions use only the hello constants and the replay batch stream.
 
 ## Run it
 
@@ -12,7 +12,7 @@ Steady Sharpe — a paper-trading bot for the 6-hour pump.fun replay, ranked by 
 node main.ts
 ```
 
-The bot speaks the agent-fun/replay/v2 protocol on stdin/stdout: it reads a hello line, then one batch per slot, and replies with its orders. In practice the make.fun grader runs it against the recorded replay; there is no build step and nothing to install (Node 22 runs the TypeScript directly, with the protocol shim vendored in `vendor/makefun-bot.ts`).
+The bot speaks the agent-fun/replay/v2 protocol on stdin/stdout: it reads a hello line, then one batch per slot, and replies with its orders for that slot. In practice the make.fun grader runs it against the recorded replay; there is no build step and nothing to install (Node 22 runs the TypeScript directly, with the protocol shim vendored in `vendor/makefun-bot.ts`).
 
 ---
 
